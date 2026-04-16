@@ -83,8 +83,9 @@ fi
 LogInfo "Server is starting..."
 
 LOG_FILE="$SERVER_FILES/R5/Saved/Logs/R5.log"
+XVFB_LOG_FILE="$SERVER_FILES/xvfb.log"
 
-xvfb-run --auto-servernum wine "$SERVER_EXEC" -log >/dev/null 2>&1 &
+xvfb-run --auto-servernum wine "$SERVER_EXEC" -log >"$XVFB_LOG_FILE" 2>&1 &
 wine_pid=$!
 
 tail -F "$LOG_FILE" 2>/dev/null &
